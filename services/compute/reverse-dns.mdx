@@ -13,7 +13,7 @@ Mail servers use reverse DNS to decide whether to trust mail from an address. If
 A compute with a public IP gets a name made of `vm-`, a code unique to the compute, and its IP with dashes:
 
 ```
-vm-1a2b3c4d5e6f-192-0-2-10.compute.strettchcloud.rw
+vm-1a2b3c4d5e6f-192-0-2-10.compute.strettchcloud.xyz
 ```
 
 The name also works the other way: it resolves to the same IP. Mail servers check both directions, so this name passes that check. When you destroy the compute, the name is removed.
@@ -28,7 +28,7 @@ Run this from any computer:
 dig +short -x YOUR_COMPUTE_IP @1.1.1.1
 ```
 
-You should see a name that ends in `.compute.strettchcloud.rw`, or your own domain if you set one.
+You should see a name that ends in `.compute.strettchcloud.xyz`, or your own domain if you set one.
 
 If you see no name, or a name that ends in something else, reverse DNS for your public IP is managed by the network we lease that address from. We cannot set a name for it, and the rest of this page does not apply.
 
@@ -45,7 +45,7 @@ We check the A record through public DNS when you rename the compute, and again 
 
 Other resolvers can show the old name for up to 5 minutes after it changes.
 
-The domain's A record may point to other addresses too, as long as one of them is the compute's public IP. Names that end in `strettchcloud.rw` cannot be used.
+The domain's A record may point to other addresses too, as long as one of them is the compute's public IP. Names that end in `strettchcloud.xyz` cannot be used.
 
 ## When your own name goes back to the default
 
