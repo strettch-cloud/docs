@@ -58,6 +58,7 @@
               "services/compute/upsize-a-compute",
               "services/compute/destroy-a-compute",
               "services/compute/public-ips-and-the-private-network",
+              "services/compute/reverse-dns",
               "services/compute/compute-graphs",
               "services/compute/bandwidth",
               "services/compute/ssh-keys",

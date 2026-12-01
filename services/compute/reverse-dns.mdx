@@ -1,0 +1,79 @@
+---
+title: "Reverse DNS"
+sidebarTitle: "Reverse DNS"
+description: "The reverse DNS name every compute with a public IP gets, how to replace it with your own domain, and what it means for sending mail."
+---
+
+Reverse DNS turns your compute's public IP back into a name. Every compute with a public IP gets a name from us, and you can replace it with your own domain by naming the compute after that domain.
+
+Mail servers use reverse DNS to decide whether to trust mail from an address. If you do not send mail from a compute, you do not need to do anything.
+
+## The name every compute gets
+
+A compute with a public IP gets a name made of `vm-`, a code unique to the compute, and its IP with dashes:
+
+```
+vm-1a2b3c4d5e6f-192-0-2-10.compute.strettchcloud.rw
+```
+
+The name also works the other way: it resolves to the same IP. Mail servers check both directions, so this name passes that check. When you destroy the compute, the name is removed.
+
+A compute without a public IP has no reverse DNS name.
+
+## See your compute's name
+
+Run this from any computer:
+
+```bash
+dig +short -x YOUR_COMPUTE_IP @1.1.1.1
+```
+
+You should see a name that ends in `.compute.strettchcloud.rw`, or your own domain if you set one.
+
+If you see no name, or a name that ends in something else, reverse DNS for your public IP is managed by the network we lease that address from. We cannot set a name for it, and the rest of this page does not apply.
+
+## Use your own domain as the name
+
+To use a domain such as `mail.example.com` as the name, two things must be true:
+
+- the domain's A record points to the compute's public IP;
+- the compute is named exactly `mail.example.com`.
+
+Point the A record first, at the company that hosts the domain's DNS. If the domain is on Strettch Cloud DNS, [add the record in the dashboard](/services/dns/managing-dns). Then rename the compute to the domain, with the pencil next to its name on the compute's page.
+
+We check the A record through public DNS when you rename the compute, and again every hour. If the A record already points to the compute, the name changes within seconds. If you named the compute before adding the A record, the name changes at the next hourly check after the record appears. Public DNS may still remember that the record did not exist, for as long as your DNS provider allows, so it can take one more hourly check. To check right away instead of waiting, save the compute's name again.
+
+Other resolvers can show the old name for up to 5 minutes after it changes.
+
+The domain's A record may point to other addresses too, as long as one of them is the compute's public IP. Names that end in `strettchcloud.rw` cannot be used.
+
+## When your own name goes back to the default
+
+Your compute gets the default name again when:
+
+- you rename it to something else;
+- the domain's A record stops pointing to it, at the next hourly check.
+
+When you destroy the compute, its name is removed.
+
+If public DNS cannot answer for your domain at the time of a check, we keep the name the compute already has.
+
+## Set your mail server's name to match
+
+When your mail server connects to another one, it introduces itself with a name, called the HELO or EHLO name. Many receiving servers expect that name to match the reverse DNS name of the address the mail comes from.
+
+Set your mail server's hostname to the compute's reverse DNS name. In Postfix, that is the `myhostname` setting in `/etc/postfix/main.cf`:
+
+```
+myhostname = mail.example.com
+```
+
+For other mail servers, see their own documentation.
+
+## Sending mail from a compute
+
+You can send mail through a mail relay, such as your email provider's or a transactional email service, on port 587. This works from any compute. The relay sends the mail on from its own servers, so your compute needs no reverse DNS name and no change from us.
+
+To deliver mail directly to other mail servers, your compute needs outbound port 25. Port 25 is blocked by default. To open it for your public IP, [contact support](/support) and tell us which compute it is for.
+
+If you deliver directly, use your own domain as the reverse DNS name and set your HELO name to match. Receiving servers trust mail more when the name, the domain in the sender's address and the IP agree.
