@@ -200,6 +200,8 @@ Rule 1 only works if everyone knows where a fact lives. Add a row when a new fac
 | Bandwidth allowance and charges | Bandwidth |
 | API rate limit, pagination, error format | API Introduction |
 | Default TTL and how fast DNS changes take effect | DNS overview |
+| Reverse DNS names, and how to use your own domain as one | Reverse DNS |
+| Outbound port 25 is blocked by default, and how to open it | Reverse DNS |
 | The metadata address, header, fields, error codes and rate limit | Compute metadata |
 
 ## Before you publish
