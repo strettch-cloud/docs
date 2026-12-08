@@ -1,10 +1,10 @@
 ---
 title: "Deploy a web server"
 sidebarTitle: "Deploy a web server"
-description: "Create a compute with Terraform, install Nginx on it, serve a page, and destroy everything again."
+description: "Create a compute with Terraform, install Nginx on it, serve a page, and destroy the compute again."
 ---
 
-You build a compute with a public IP that you log in to with your own SSH key, and Nginx on it serving a page over HTTP. At the end you destroy it. You pay for the compute and its public IP until then.
+This guide creates a compute with a public IP, installs Nginx on it, and serves a page over HTTP. You log in with your own SSH key. At the end you destroy the compute and its public IP.
 
 You need Terraform installed and your API key in `STRETTCH_CLOUD_API_KEY`. The [Quickstart](/terraform/quickstart) and [Authentication](/terraform/authentication) cover both. You also need an SSH key pair with the public key at `~/.ssh/id_ed25519.pub`. See [SSH Keys](/services/compute/ssh-keys) to create one.
 
@@ -106,8 +106,8 @@ You need Terraform installed and your API key in `STRETTCH_CLOUD_API_KEY`. The [
     ```
   </Step>
 
-  <Step title="Destroy everything">
-    Destroy what you created so that billing stops:
+  <Step title="Destroy the compute">
+    Destroy the compute and its public IP so that billing stops:
 
     ```bash
     terraform destroy -var="ssh_public_key=$(cat ~/.ssh/id_ed25519.pub)"
