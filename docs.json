@@ -17,7 +17,13 @@
       "id": "https://cloud.strettch.com/#organization",
       "name": "strettch cloud",
       "legalName": "STRETTCH CLOUD Limited",
-      "url": "https://cloud.strettch.com"
+      "url": "https://cloud.strettch.com",
+      "sameAs": [
+        "https://x.com/strettchcloud",
+        "https://github.com/strettch-cloud",
+        "https://www.linkedin.com/company/strettch-cloud",
+        "https://www.youtube.com/@StrettchCloud"
+      ]
     }
 },
   "favicon": "/favicon.png",
