@@ -10,6 +10,21 @@
   "seo": {
     "metatags": {
         "og:image": "https://res.cloudinary.com/dawr8i20o/image/upload/v1757404681/strettch-cloud/sc-web-app/logo_xzpltc.svg"
+    },
+    "indexing": "all",
+    "trailingSlash": true,
+    "organization": {
+      "id": "https://cloud.strettch.com/#organization",
+      "name": "strettch cloud",
+      "legalName": "STRETTCH CLOUD Limited",
+      "url": "https://cloud.strettch.com",
+      "sameAs": [
+        "https://x.com/strettchcloud",
+        "https://github.com/strettch-cloud",
+        "https://www.linkedin.com/company/strettch-cloud",
+        "https://www.youtube.com/@StrettchCloud",
+        "https://www.instagram.com/strettchcloud/"
+      ]
     }
 },
   "favicon": "/favicon.png",
@@ -219,10 +234,16 @@
   ],
   "logo": {
     "light": "/logo/logo-light.svg",
-    "dark": "/logo/logo-dark.svg"
+    "dark": "/logo/logo-dark.svg",
+    "href": "https://cloud.strettch.com/"
   },
   "contextual": {
-    "options": ["chatgpt", "claude", "copy", "view"]
+    "options": [
+      "chatgpt",
+      "claude",
+      "copy",
+      "view"
+    ]
   },
   "navbar": {
     "links": [
@@ -239,7 +260,7 @@
       {
         "type": "link",
         "label": "llms-full.txt",
-        "href": "https://docs.cloud.strettch.com/llms-full.txt"
+        "href": "https://cloud.strettch.com/docs/llms-full.txt"
       }
     ]
   },
@@ -247,7 +268,8 @@
     "socials": {
       "x": "https://x.com/strettchcloud",
       "website": "https://cloud.strettch.com",
-      "linkedin": "https://www.linkedin.com/company/strettch-cloud/"
+      "linkedin": "https://www.linkedin.com/company/strettch-cloud/",
+      "github": "https://github.com/strettch-cloud"
     }
   },
   "api": {
