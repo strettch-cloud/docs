@@ -223,7 +223,13 @@
     "href": "https://cloud.strettch.com/"
   },
   "contextual": {
-    "options": ["chatgpt", "claude", "copy", "view"]
+    "options": [
+      "chatgpt",
+      "claude",
+      "copy",
+      "view",
+      "assistant"
+    ]
   },
   "navbar": {
     "links": [
