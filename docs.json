@@ -219,7 +219,8 @@
   ],
   "logo": {
     "light": "/logo/logo-light.svg",
-    "dark": "/logo/logo-dark.svg"
+    "dark": "/logo/logo-dark.svg",
+    "href": "https://cloud.strettch.com/"
   },
   "contextual": {
     "options": ["chatgpt", "claude", "copy", "view"]
@@ -239,7 +240,7 @@
       {
         "type": "link",
         "label": "llms-full.txt",
-        "href": "https://docs.cloud.strettch.com/llms-full.txt"
+        "href": "https://cloud.strettch.com/docs/llms-full.txt"
       }
     ]
   },
