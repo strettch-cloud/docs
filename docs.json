@@ -248,7 +248,8 @@
     "socials": {
       "x": "https://x.com/strettchcloud",
       "website": "https://cloud.strettch.com",
-      "linkedin": "https://www.linkedin.com/company/strettch-cloud/"
+      "linkedin": "https://www.linkedin.com/company/strettch-cloud/",
+      "github": "https://github.com/strettch-cloud"
     }
   },
   "api": {
