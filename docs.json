@@ -12,7 +12,13 @@
         "og:image": "https://res.cloudinary.com/dawr8i20o/image/upload/v1757404681/strettch-cloud/sc-web-app/logo_xzpltc.svg"
     },
     "indexing": "all",
-    "trailingSlash": true
+    "trailingSlash": true,
+    "organization": {
+      "id": "https://cloud.strettch.com/#organization",
+      "name": "strettch cloud",
+      "legalName": "STRETTCH CLOUD Limited",
+      "url": "https://cloud.strettch.com"
+    }
 },
   "favicon": "/favicon.png",
   "navigation": {
